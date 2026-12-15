@@ -1,0 +1,26 @@
+---
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import Mail from '@lucide/astro/icons/mail';
+import { organizers } from '../data/workshop';
+---
+
+<section id="organizers" class="wrap section">
+  <p class="eyebrow">Contact</p>
+  <h2>Workshop Organizers</h2>
+  <div class="mt-9 grid gap-x-[7%] gap-y-10 md:grid-cols-2">
+    {organizers.map(person => (
+      <article class="flex flex-col items-start">
+        <h3 class="text-2xl font-extrabold tracking-tight">
+          <a class="inline-flex items-center gap-2 hover:text-brand" href={person.profile}>
+            {person.name} <ArrowUpRight size={20} class="text-brand" />
+          </a>
+        </h3>
+        <p class="mt-2 leading-7 font-semibold text-slate-700">{person.role}<br />{person.affiliation}</p>
+        <p class="mt-4 mb-5 leading-7 font-medium text-slate-600">{person.bio}</p>
+        <a class="text-link mt-auto" href={`mailto:${person.email}`}>
+          <Mail size={18} /> {person.email}
+        </a>
+      </article>
+    ))}
+  </div>
+</section>

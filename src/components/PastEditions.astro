@@ -1,0 +1,26 @@
+---
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import { editions, workshop } from '../data/workshop';
+---
+
+<section id="past-editions" class="border-y border-line bg-[#f7faff]">
+  <div class="wrap section">
+    <p class="eyebrow">Archive</p>
+    <h2>Past Editions</h2>
+    <ul class="mt-8 divide-y divide-line border-y border-line">
+      {editions.map(edition => (
+        <li class="grid grid-cols-2 items-center gap-3 py-5 text-sm font-medium text-slate-600 sm:text-base md:grid-cols-4">
+          <a href={edition.website} class="text-link w-fit sm:text-lg">
+            {workshop.acronym} {edition.year} <ArrowUpRight size={16} />
+          </a>
+          <span>{edition.date}</span>
+          <span>{edition.location}</span>
+          <a href={edition.proceedings} class="text-link w-fit md:justify-self-end"
+            aria-label={`${workshop.acronym} ${edition.year} proceedings, LNCS ${edition.volume}`}>
+            LNCS {edition.volume} <ArrowUpRight size={16} />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

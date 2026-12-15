@@ -1,0 +1,108 @@
+---
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import Menu from '@lucide/astro/icons/menu';
+import X from '@lucide/astro/icons/x';
+import { workshop } from '../data/workshop';
+
+const links = [
+  ['overview', 'Overview'],
+  ['call-for-papers', 'Call for Papers'],
+  ['organizers', 'Organizers'],
+  ['past-editions', 'Past Editions'],
+];
+---
+
+<header class="sticky top-0 z-10 border-b border-line bg-white">
+  <div class="wrap flex h-17 items-center justify-between gap-4 lg:h-20">
+    <a class="flex items-center gap-2.5 text-xl font-extrabold tracking-tight sm:text-2xl" href="#home">
+      <img src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/mark.svg`} alt="" width="36" height="36" />
+      <span>{workshop.acronym} <span class="text-brand">{workshop.year}</span></span>
+    </a>
+    <button id="toggle" aria-controls="navigation" aria-expanded="false" aria-label="Menu" class="order-last p-2 lg:hidden">
+      <Menu class="open" /><X class="close" />
+    </button>
+    <nav id="navigation" aria-label="Main" class="hidden lg:flex">
+      {links.map(([id, title]) =>
+        <a href={`#${id}`} data-section>{title}</a>
+      )}
+      <a class="inline-flex items-center gap-2 text-brand sm:hidden" href={workshop.hostUrl}>
+        {workshop.host} <ArrowUpRight size={16} />
+      </a>
+    </nav>
+    <a class="button primary hidden sm:flex" href={workshop.hostUrl}>
+      {workshop.host} <ArrowUpRight size={18} />
+    </a>
+  </div>
+</header>
+
+<style>
+  nav {
+    gap: clamp(1.5rem, 3vw, 3rem);
+    font-size: .94rem;
+    font-weight: 650;
+    color: #354661;
+  }
+  nav a { position: relative; padding-block: .55rem; }
+  nav a:hover, nav a[aria-current] { color: var(--color-brand); }
+  nav a[aria-current]::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: currentColor;
+  }
+  header .button { min-height: 44px; padding-inline: 20px; font-size: .9rem; }
+  [aria-expanded="true"] .open, [aria-expanded="false"] .close { display: none; }
+  @media (width < 64rem) {
+    header .button { margin-left: auto; }
+    nav[data-open] {
+      display: grid;
+      gap: .7rem;
+      background: white;
+      position: absolute;
+      inset: 100% 0 auto;
+      border-block: 1px solid var(--color-line);
+      padding: 1.25rem 6%;
+      box-shadow: 0 14px 20px #10346a0d;
+    }
+    nav a { width: fit-content; }
+  }
+</style>
+
+<script>
+  const menu = document.querySelector('#navigation')!;
+  const toggle = document.querySelector<HTMLButtonElement>('#toggle')!;
+  const items = [...menu.querySelectorAll<HTMLAnchorElement>('a[data-section]')].map(link => ({
+    link, section: document.querySelector(link.hash)!,
+  }));
+
+  function setOpen(open: boolean) {
+    toggle.setAttribute('aria-expanded', String(open));
+    menu.toggleAttribute('data-open', open);
+  }
+  toggle.addEventListener('click', () => setOpen(!menu.hasAttribute('data-open')));
+  document.addEventListener('click', e => {
+    if (!toggle.contains(e.target as Node)) setOpen(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu.hasAttribute('data-open')) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+
+  let active: HTMLAnchorElement | undefined;
+  function updateNavigation() {
+    const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    const current = atEnd
+      ? items.at(-1)?.link
+      : items.findLast(item => item.section.getBoundingClientRect().top <= 140)?.link;
+    if (current === active) return;
+    active?.removeAttribute('aria-current');
+    current?.setAttribute('aria-current', 'location');
+    active = current;
+  }
+  updateNavigation();
+  window.addEventListener('scroll', updateNavigation, { passive: true });
+  window.addEventListener('resize', updateNavigation);
+</script>

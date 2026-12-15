@@ -1,0 +1,55 @@
+---
+import ArrowDown from '@lucide/astro/icons/arrow-down';
+import Clock from '@lucide/astro/icons/clock';
+import MapPin from '@lucide/astro/icons/map-pin';
+import { workshop } from '../data/workshop';
+---
+
+<section id="home" class="hero relative isolate overflow-hidden border-b border-line">
+  <div class="wrap">
+    <p class="eyebrow">{workshop.status} {workshop.host}</p>
+    <h1 class="mt-5 font-extrabold">{workshop.acronym} <span class="text-brand">{workshop.year}</span></h1>
+    <p class="subtitle mt-5">International Workshop on<br />{workshop.name}</p>
+    <div class="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2.5 text-sm font-semibold text-slate-700 sm:gap-x-6 sm:text-base">
+      <span class="inline-flex items-center gap-2"><MapPin size={19} class="text-brand" />{workshop.location}</span>
+      <span class="inline-flex items-center gap-2 sm:border-l sm:border-slate-300 sm:pl-6"><Clock size={19} class="text-brand" />{workshop.format}</span>
+    </div>
+    <div class="actions mt-10 flex flex-wrap gap-4">
+      <a class="button primary" href="#call-for-papers">Call for Papers <ArrowDown size={18} /></a>
+      <a class="button secondary" href="#dates">Important Dates</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: clamp(4rem, 6.1vw, 6.5rem);
+    background: linear-gradient(105deg, #fbfdff, #f2f8ff 63%);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url('../assets/wave.webp') right center / min(72vw, 1120px) auto no-repeat;
+    mask-image: linear-gradient(to right, transparent 33%, black 60%);
+  }
+  h1 { font-size: clamp(4rem, 7.25vw, 7.6rem); letter-spacing: -.065em; line-height: 1.05; }
+  .subtitle { font-size: clamp(1.65rem, 2.45vw, 2.6rem); letter-spacing: -.035em; line-height: 1.26; font-weight: 600; }
+  @media (width < 64rem) {
+    .hero::before { background-position: right -9vw center; background-size: 79vw auto; mask-image: linear-gradient(to right, transparent 45%, black 72%); }
+  }
+  @media (width < 48rem) {
+    .hero { padding-block: 3rem 42vw; }
+    .eyebrow { font-size: min(3vw, .75rem); }
+    .hero::before {
+      background-size: 109vw auto;
+      background-position: right -2vw bottom -15vw;
+      mask-image: linear-gradient(to top, black 0, #000c 24vw, transparent 40vw);
+    }
+    h1 { font-size: 14.3vw; }
+    .subtitle { font-size: 5.6vw; }
+    .actions { gap: 10px; margin-top: 1.8rem; }
+    .actions .button { padding-inline: 3.4vw; gap: 6px; font-size: clamp(.8rem, 3.55vw, 1rem); }
+  }
+</style>

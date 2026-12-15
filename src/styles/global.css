@@ -1,0 +1,75 @@
+@import 'tailwindcss' source('../');
+@import '@fontsource-variable/manrope';
+
+@theme {
+  --font-sans: 'Manrope Variable', Arial, sans-serif;
+  --color-ink: #0c1d3c;
+  --color-brand: #1959ea;
+  --color-line: #dfe7f2;
+}
+
+@layer base {
+  html {
+    color: var(--color-ink);
+    scroll-padding-top: 6rem;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  :focus-visible { outline: 3px solid #138dd4; outline-offset: 4px; }
+  button { cursor: pointer; }
+}
+
+@layer components {
+  .wrap { width: min(88%, 1200px); margin-inline: auto; }
+  .section { padding-block: clamp(3.4rem, 5.25vw, 5.25rem); }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--color-brand);
+    font-weight: 800;
+    font-size: clamp(.68rem, 1vw, .8rem);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+  .eyebrow::before { content: ''; width: 30px; height: 2px; background: currentColor; }
+  .eyebrow + h2 {
+    margin-top: .85rem;
+    font-size: clamp(1.9rem, 2.8vw, 2.625rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -.044em;
+  }
+  .body-copy { color: #465773; font-size: 1.065rem; line-height: 1.8; font-weight: 500; }
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    font-weight: 700;
+    color: var(--color-brand);
+    text-underline-offset: .2em;
+  }
+  .text-link:hover { text-decoration: underline; }
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 50px;
+    padding: 12px 25px;
+    border-radius: 9px;
+    font-size: .96rem;
+    font-weight: 700;
+    transition: background-color .18s, border-color .18s;
+  }
+  .primary {
+    color: white;
+    background: var(--color-brand);
+    box-shadow: 0 4px 10px #1959ea1a;
+  }
+  .primary:hover { background: #1043c5; }
+  .secondary { background: white; border: 1px solid #b8c9e4; }
+  .secondary:hover { border-color: var(--color-brand); color: var(--color-brand); }
+}

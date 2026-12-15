@@ -1,0 +1,25 @@
+---
+import CalendarDays from '@lucide/astro/icons/calendar-days';
+import { deadlines, overview } from '../data/workshop';
+---
+
+<section id="overview" class="wrap section grid items-start gap-10 lg:grid-cols-[1.42fr_1fr] lg:gap-[7%]">
+  <div>
+    <p class="eyebrow">Overview</p>
+    <h2>About the Workshop</h2>
+    {overview.map(text => <p class="body-copy mt-4">{text}</p>)}
+  </div>
+  <aside id="dates" class="rounded-2xl border border-[#d7e5fa] bg-[#f6f9ff] px-6 py-6 sm:px-8 sm:py-7">
+    <h2 class="flex items-center gap-3 text-2xl font-extrabold tracking-tight">
+      <CalendarDays class="text-brand" size={25} /> Important Dates
+    </h2>
+    <dl class="mt-4 divide-y divide-[#dbe5f5] text-[.95rem] font-medium text-slate-700">
+      {deadlines.map(({ label, date }) => (
+        <div class="flex items-center justify-between gap-4 py-3.5 last:pb-0">
+          <dt>{label}</dt>
+          <dd class="text-right font-bold text-brand">{date}</dd>
+        </div>
+      ))}
+    </dl>
+  </aside>
+</section>
